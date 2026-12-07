@@ -24,7 +24,8 @@ valkey:
     aclUsers:
       default:
         permissions: "~* &* +@all"
-  dataStorage:
+  persistence:
     enabled: false
+  deploymentStrategy: RollingUpdate
   service:
     port: 6379
