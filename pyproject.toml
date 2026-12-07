@@ -37,7 +37,7 @@ dev = [
     "pytest-github-actions-annotate-failures~=0.4",
     "ruff~=0.16",
     "testcontainers[mongodb,valkey]~=4.14",
-    "ty~=0.0",
+    "ty~=1.2",
 ]
 docs = ["sphinx~=9.1", "sphinx-rtd-theme~=3.1"]
 
