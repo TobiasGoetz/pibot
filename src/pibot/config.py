@@ -32,14 +32,14 @@ class COMMAND_SYNC_BEHAVIOR(StrEnum):
     LOCAL = "local"
 
 
-class CloudflareSettings(BaseSettings):
-    """Summarize feature — Cloudflare AI Gateway credentials."""
+class GatewaySettings(BaseSettings):
+    """Summarize feature — OpenAI-compatible gateway credentials."""
 
     model_config = SettingsConfigDict(
         frozen=True,
         extra="ignore",
         env_ignore_empty=True,
-        env_prefix=f"{ENV_PREFIX}{SUMMARIZE_FEATURE}_CLOUDFLARE_",
+        env_prefix=f"{ENV_PREFIX}{SUMMARIZE_FEATURE}_GATEWAY_",
         env_prefix_target="alias",
     )
 
@@ -66,7 +66,7 @@ class SummarizeBotConfig(BaseSettings):
 
     model_config = SettingsConfigDict(frozen=True, extra="ignore")
 
-    cloudflare: CloudflareSettings = Field(default_factory=CloudflareSettings)
+    gateway: GatewaySettings = Field(default_factory=GatewaySettings)
 
 
 class TranslationsBotConfig(BaseSettings):

@@ -70,7 +70,7 @@ def testSettingRegistration() -> None:
     # Assert
     assert "enabled" in fields
     assert "cooldownSeconds" in fields
-    assert "cloudflareModel" in fields
+    assert "gatewayModel" in fields
     assert cooldownSeconds == 3600
 
 
