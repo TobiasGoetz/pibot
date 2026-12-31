@@ -20,19 +20,19 @@ def botEnv(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("PIBOT_DISCORD_TOKEN", "discord-token")
     monkeypatch.setenv("PIBOT_MONGODB_URI", "mongodb://localhost:27017/")
     monkeypatch.setenv("PIBOT_VALKEY_URI", "valkey://localhost:6379/0")
-    monkeypatch.setenv("PIBOT_SUMMARIZE_CLOUDFLARE_BASE_URL", "https://example.com")
-    monkeypatch.setenv("PIBOT_SUMMARIZE_CLOUDFLARE_TOKEN", "cloudflare-token")
+    monkeypatch.setenv("PIBOT_SUMMARIZE_GATEWAY_BASE_URL", "https://example.com")
+    monkeypatch.setenv("PIBOT_SUMMARIZE_GATEWAY_TOKEN", "gateway-token")
     monkeypatch.setenv("PIBOT_TRANSLATIONS_DEEPL_API_KEY", "deepl-key")
 
 
-def testCloudflareCredentialsLoadFromEnv() -> None:
-    """Cloudflare credentials load from env."""
+def testGatewayCredentialsLoadFromEnv() -> None:
+    """Gateway credentials load from env."""
     # Act
     config = BotConfig()
 
     # Assert
-    assert config.summarize.cloudflare.baseUrl == "https://example.com"
-    assert config.summarize.cloudflare.token.get_secret_value() == "cloudflare-token"
+    assert config.summarize.gateway.baseUrl == "https://example.com"
+    assert config.summarize.gateway.token.get_secret_value() == "gateway-token"
 
 
 def testDeeplApiKeyLoadsFromEnv() -> None:
@@ -105,20 +105,20 @@ def testValkeyUriLoadsFromEnv() -> None:
     assert config.valkeyUri == "valkey://localhost:6379/0"
 
 
-def testRequiredCloudflareBaseUrlRaisesWhenMissing(monkeypatch: pytest.MonkeyPatch) -> None:
+def testRequiredGatewayBaseUrlRaisesWhenMissing(monkeypatch: pytest.MonkeyPatch) -> None:
     """Cloudflare base URL env var is required."""
     # Arrange
-    monkeypatch.delenv("PIBOT_SUMMARIZE_CLOUDFLARE_BASE_URL", raising=False)
+    monkeypatch.delenv("PIBOT_SUMMARIZE_GATEWAY_BASE_URL", raising=False)
 
     # Act / Assert
     with pytest.raises(ValidationError):
         BotConfig()
 
 
-def testRequiredCloudflareTokenRaisesWhenMissing(monkeypatch: pytest.MonkeyPatch) -> None:
+def testRequiredGatewayTokenRaisesWhenMissing(monkeypatch: pytest.MonkeyPatch) -> None:
     """Cloudflare token env var is required."""
     # Arrange
-    monkeypatch.delenv("PIBOT_SUMMARIZE_CLOUDFLARE_TOKEN", raising=False)
+    monkeypatch.delenv("PIBOT_SUMMARIZE_GATEWAY_TOKEN", raising=False)
 
     # Act / Assert
     with pytest.raises(ValidationError):
