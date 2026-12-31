@@ -8,7 +8,7 @@ import pytimeparse
 from discord import app_commands
 from discord.ext import commands
 
-from pibot.ai_gateway.cloudflare_gateway import CloudflareAIGateway
+from pibot.ai_gateway.cloudflare_gateway import OpenAICompatibleGateway
 from pibot.ai_gateway.gateway import ChatMessage
 from pibot.bot import Bot
 from pibot.cogs.summarize.config import SummarizeConfig
@@ -161,10 +161,10 @@ class Summarize(
         )
         logger.debug("Summary input preview: %r", formatted[:500])
 
-        gateway = CloudflareAIGateway(
-            base_url=self.bot.config.summarize.cloudflare.baseUrl,
-            token=self.bot.config.summarize.cloudflare.token.get_secret_value(),
-            model=guildConfig.cloudflareModel,
+        gateway = OpenAICompatibleGateway(
+            base_url=self.bot.config.summarize.gateway.baseUrl,
+            token=self.bot.config.summarize.gateway.token.get_secret_value(),
+            model=guildConfig.gatewayModel,
         )
 
         summary = await gateway.chat(

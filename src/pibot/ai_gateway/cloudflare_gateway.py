@@ -1,12 +1,12 @@
-"""Cloudflare AI Gateway client (OpenAI compat)."""
+"""OpenAI-compatible gateway client (supports Cloudflare, LiteLLM, Ollama, etc.)."""
 
 from openai import AsyncOpenAI
 
 from pibot.ai_gateway.gateway import AIGateway, ChatMessage
 
 
-class CloudflareAIGateway(AIGateway):
-    """Cloudflare AI Gateway via the OpenAI-compatible ``/compat`` endpoint."""
+class OpenAICompatibleGateway(AIGateway):
+    """OpenAI-compatible gateway via the OpenAI SDK."""
 
     def __init__(self, base_url: str, token: str, model: str = "openai/gpt-4o-mini") -> None:
         """Initialize the gateway client."""
