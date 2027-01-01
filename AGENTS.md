@@ -37,7 +37,7 @@ Release artifacts:
 
 Do not conflate Docker and PyPI; Helm chart publish runs on the same release and uses the app version from `pyproject.toml`.
 
-Releases are automated with **Release Please**: conventional commits on `main` produce a Release PR (version bump in `pyproject.toml` only; no CHANGELOG.md). Merging that PR creates the tag, GitHub Release (with release notes), and triggers Docker Hub + GHCR (image), PyPI, and Helm chart (GHCR) publish. No direct push to `main` is required.
+Releases are automated with **Release Please**: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) on `main` produce a Release PR (version bump in `pyproject.toml` only; no CHANGELOG.md). Merging that PR creates the tag, GitHub Release (with release notes), and triggers Docker Hub + GHCR (image), PyPI, and Helm chart (GHCR) publish. No direct push to `main` is required.
 
 ## Commands
 
@@ -69,6 +69,15 @@ Every change must check whether documentation is affected and update it when rel
 - If packages or modules were added, removed, or renamed, regenerate API docs (`sphinx-apidoc`). Do not hand-edit those generated `docs/source/*.rst` pages.
 - If public APIs, docstrings, config, env vars, or user-facing setup changed, update the matching narrative docs (`README.md`, `.env.example`, and this file). Helm chart docs should stay independent of app credential key names and point at the README environment table.
 - After docs-relevant changes, verify the strict HTML build succeeds.
+
+## Commits
+
+Agents must write every commit message and PR title to the [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) specification. Release Please uses these messages for version bumps.
+
+- Format: `<type>[optional scope][!]: <description>`
+- `feat` → minor, `fix` → patch; other types (`docs`, `refactor`, `chore`, …) still use the same format
+- Breaking changes: append `!` before the colon and/or add a `BREAKING CHANGE:` footer → major
+- Description: imperative, no trailing period
 
 ## Environment
 
