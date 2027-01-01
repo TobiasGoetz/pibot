@@ -62,6 +62,14 @@ Releases are automated with **Release Please**: conventional commits on `main` p
 
 Ruff/`ty` config: `[tool.ruff]` and dev dependency group in `pyproject.toml`.
 
+## Docs
+
+Every change must check whether documentation is affected and update it when relevant.
+
+- If packages or modules were added, removed, or renamed, regenerate API docs (`sphinx-apidoc`). Do not hand-edit those generated `docs/source/*.rst` pages.
+- If public APIs, docstrings, config, env vars, or user-facing setup changed, update the matching narrative docs (`README.md`, Helm README/values comments, `.env.example`, and this file).
+- After docs-relevant changes, verify the strict HTML build succeeds.
+
 ## Environment
 
 - Config via `.env` or Helm (`secretRef.name` for credentials, `pibot:` in `charts/pibot/values.yaml` for non-secrets); see `.env.example`. All env vars use the `PIBOT_` prefix.
