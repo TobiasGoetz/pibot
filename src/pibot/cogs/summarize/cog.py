@@ -162,9 +162,9 @@ class Summarize(
         logger.debug("Summary input preview: %r", formatted[:500])
 
         gateway = CloudflareAIGateway(
-            base_url=self.bot.config.summarize.cloudflare.baseUrl,
-            token=self.bot.config.summarize.cloudflare.token.get_secret_value(),
-            model=guildConfig.cloudflareModel,
+            base_url=self.bot.config.summarize.gateway.baseUrl,
+            token=self.bot.config.summarize.gateway.token.get_secret_value(),
+            model=guildConfig.gatewayModel,
         )
 
         summary = await gateway.chat(

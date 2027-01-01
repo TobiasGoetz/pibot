@@ -11,7 +11,7 @@ class SummarizeConfig(SettingsGroup):
     """Summarize feature settings."""
 
     name = "summarize"
-    description = "AI channel summaries via Cloudflare"
+    description = "AI channel summaries"
 
     cooldownSeconds: int = Field(
         default=60 * 60,
@@ -25,7 +25,7 @@ class SummarizeConfig(SettingsGroup):
         default=1000,
         description="Maximum messages per summary",
     )
-    cloudflareModel: str = Field(
+    gatewayModel: str = Field(
         default="openai/gpt-4o-mini",
-        description="Cloudflare AI model for this server",
+        description="OpenAI-compatible gateway model for this server",
     )
