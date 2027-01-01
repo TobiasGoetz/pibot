@@ -7,7 +7,7 @@ All PiBot env vars use the ``PIBOT_`` prefix.
 
 - **Bootstrap / runtime:** ``PIBOT_{NAME}`` — e.g. ``PIBOT_DISCORD_TOKEN``, ``PIBOT_LOG_LEVEL``
 - **Feature integrations (required at startup):** ``PIBOT_{FEATURE}_{VENDOR}_{FIELD}`` — e.g.
-  ``PIBOT_SUMMARIZE_CLOUDFLARE_BASE_URL``, ``PIBOT_TRANSLATIONS_DEEPL_API_KEY``
+  ``PIBOT_SUMMARIZE_GATEWAY_BASE_URL``, ``PIBOT_TRANSLATIONS_DEEPL_API_KEY``
 
 Guild settings are never read from the environment (MongoDB only). Per-guild
 ``enabled`` flags toggle disableable features on each server independently

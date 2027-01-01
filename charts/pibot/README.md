@@ -4,7 +4,7 @@ Deploys [PiBot](https://github.com/TobiasGoetz/pibot) (Discord bot) on Kubernete
 
 ## Config vs secrets
 
-- **Credentials** — only via `secretRef.name` (existing Secret, e.g. ExternalSecret). The chart never accepts plaintext tokens for Discord/Mongo/API keys.
+- **Credentials** — only via `secretRef.name` (existing Secret, e.g. ExternalSecret). The chart never accepts plaintext tokens. Secret keys are the app env vars in the [PiBot README](https://github.com/TobiasGoetz/pibot#environment-variables).
 - **Non-secrets** — `pibot.logLevel`, `pibot.commandSyncBehavior`, `pibot.enableDevTools` as plain Deployment env.
 - **Valkey** — in-cluster subchart by default (generates a password Secret and injects authenticated `PIBOT_VALKEY_URI`). For external Valkey, set `valkey.enabled=false` and put `PIBOT_VALKEY_URI` in the Secret.
 
@@ -24,11 +24,8 @@ To use external Valkey: `--set valkey.enabled=false` and provide `PIBOT_VALKEY_U
 ## Install from GHCR
 
 ```bash
-# Secret must already exist with keys such as:
-#   PIBOT_DISCORD_TOKEN, PIBOT_MONGODB_URI,
-#   PIBOT_TRANSLATIONS_DEEPL_API_KEY,
-#   PIBOT_SUMMARIZE_CLOUDFLARE_BASE_URL, PIBOT_SUMMARIZE_CLOUDFLARE_TOKEN
-# Plus PIBOT_VALKEY_URI only when valkey.enabled=false
+# Secret must already exist. Keys: PiBot README environment variables.
+# Add PIBOT_VALKEY_URI only when valkey.enabled=false.
 
 helm install pibot oci://ghcr.io/tobiasgoetz/helm-charts/pibot --version <version> \
   --set secretRef.name=pibot-prd

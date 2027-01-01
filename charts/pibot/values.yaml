@@ -2,10 +2,8 @@ image:
   repository: ghcr.io/tobiasgoetz/pibot
   tag: ""
 
-# Required. Expected keys: PIBOT_DISCORD_TOKEN, PIBOT_MONGODB_URI,
-# PIBOT_SUMMARIZE_CLOUDFLARE_BASE_URL, PIBOT_SUMMARIZE_CLOUDFLARE_TOKEN,
-# PIBOT_TRANSLATIONS_DEEPL_API_KEY.
-# PIBOT_VALKEY_URI only when valkey.enabled is false.
+# Required. Existing Secret of app credentials (see the PiBot README).
+# Include PIBOT_VALKEY_URI only when valkey.enabled is false.
 secretRef:
   name: ""
 

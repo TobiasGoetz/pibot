@@ -67,13 +67,13 @@ Ruff/`ty` config: `[tool.ruff]` and dev dependency group in `pyproject.toml`.
 Every change must check whether documentation is affected and update it when relevant.
 
 - If packages or modules were added, removed, or renamed, regenerate API docs (`sphinx-apidoc`). Do not hand-edit those generated `docs/source/*.rst` pages.
-- If public APIs, docstrings, config, env vars, or user-facing setup changed, update the matching narrative docs (`README.md`, Helm README/values comments, `.env.example`, and this file).
+- If public APIs, docstrings, config, env vars, or user-facing setup changed, update the matching narrative docs (`README.md`, `.env.example`, and this file). Helm chart docs should stay independent of app credential key names and point at the README environment table.
 - After docs-relevant changes, verify the strict HTML build succeeds.
 
 ## Environment
 
 - Config via `.env` or Helm (`secretRef.name` for credentials, `pibot:` in `charts/pibot/values.yaml` for non-secrets); see `.env.example`. All env vars use the `PIBOT_` prefix.
-- Requires `PIBOT_DISCORD_TOKEN`, `PIBOT_MONGODB_URI`, `PIBOT_VALKEY_URI`, and bot-level feature credentials (`PIBOT_SUMMARIZE_CLOUDFLARE_*`, `PIBOT_TRANSLATIONS_DEEPL_API_KEY`). Per-guild feature options (prefix, limits, `enabled`, etc.) are configured via `/<feature> settings` slash commands (e.g. `/summarize settings set`, `/general settings view`). See `pibot/config.py`.
+- Requires `PIBOT_DISCORD_TOKEN`, `PIBOT_MONGODB_URI`, `PIBOT_VALKEY_URI`, and bot-level feature credentials (`PIBOT_SUMMARIZE_GATEWAY_*`, `PIBOT_TRANSLATIONS_DEEPL_API_KEY`). Per-guild feature options (prefix, limits, `enabled`, etc.) are configured via `/<feature> settings` slash commands (e.g. `/summarize settings set`, `/general settings view`). See `pibot/config.py`.
 
 ## Conventions
 

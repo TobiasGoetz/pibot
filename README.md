@@ -8,7 +8,7 @@ A discord bot providing administration and utility features!
 * Modular cog-based architecture
 * MongoDB integration for per-guild feature settings (sparse storage — only non-default values)
 * DeepL translation support
-* AI channel summaries (Cloudflare)
+* AI channel summaries
 * Member activity stats (`/userstats me`, `/userstats user`)
 * Development tools for testing
 
@@ -32,7 +32,7 @@ Features with settings today:
 | `translations` | `enabled` |
 | `userstats` | `enabled` |
 
-Cloudflare and DeepL credentials are required at bot level via `PIBOT_*` environment variables (see [Environment variables](#environment-variables)). Per-guild `enabled` flags toggle each feature on a server.
+Summarize gateway and DeepL credentials are required at bot level via `PIBOT_*` environment variables (see [Environment variables](#environment-variables)). Per-guild `enabled` flags toggle each feature on a server.
 
 Settings are stored in MongoDB under `features.<featureName>`. Only values that differ from the model defaults are written.
 
@@ -71,7 +71,7 @@ Install the published Helm chart from GHCR OCI ([workflow](.github/workflows/hel
 helm install pibot oci://ghcr.io/tobiasgoetz/helm-charts/pibot --version <version>
 ```
 
-Credentials come from an existing Secret (`secretRef.name`); non-secret options are under `pibot:` in the chart [values file](charts/pibot/values.yaml). Bundled Valkey is enabled by default (`valkey.enabled=false` for external). See [charts/pibot/README.md](charts/pibot/README.md).
+Credentials come from an existing Secret (`secretRef.name`) whose keys are the required variables below; non-secret options are under `pibot:` in the chart [values file](charts/pibot/values.yaml). Bundled Valkey is enabled by default (`valkey.enabled=false` for external). See [charts/pibot/README.md](charts/pibot/README.md).
 
 Further release and command details: [AGENTS.md](AGENTS.md).
 
@@ -79,15 +79,15 @@ Further release and command details: [AGENTS.md](AGENTS.md).
 
 Configure these for `docker run`, Helm (`secretRef` + `pibot:` values), or a `.env` file (see `.env.example`). All variables use the ``PIBOT_`` prefix.
 
-**Naming:** ``PIBOT_{NAME}`` for bootstrap/runtime; ``PIBOT_{FEATURE}_{VENDOR}_{FIELD}`` for feature integrations (e.g. ``PIBOT_SUMMARIZE_CLOUDFLARE_BASE_URL``).
+**Naming:** ``PIBOT_{NAME}`` for bootstrap/runtime; ``PIBOT_{FEATURE}_{VENDOR}_{FIELD}`` for feature integrations (e.g. ``PIBOT_SUMMARIZE_GATEWAY_BASE_URL``).
 
 | Variable        | Required | Default       | Options                                                       | Description                                                                                                                                 |
 | --------------- | -------- | ------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `PIBOT_DISCORD_TOKEN` | Required | —             | —                                                             | Bot token from the [Discord Developer Portal](https://discord.com/developers/applications).                                                 |
 | `PIBOT_MONGODB_URI`   | Required | —             | Standard MongoDB URI (`mongodb://…`, `mongodb+srv://…`, etc.) | Connection string for your MongoDB instance (local or Atlas).                                                                               |
 | `PIBOT_VALKEY_URI`    | Required* | —             | Valkey URI (`valkey://…`, `valkeys://…`)                      | Connection string for Valkey (guild settings cache). `redis://` / `rediss://` also work. *Not required in the Helm Secret when using the bundled Valkey subchart (default). |
-| `PIBOT_SUMMARIZE_CLOUDFLARE_BASE_URL` | Required | — | Cloudflare AI Gateway base URL (through `/compat`) | Bot fails to start if unset. |
-| `PIBOT_SUMMARIZE_CLOUDFLARE_TOKEN` | Required | — | — | Cloudflare AI Gateway token. Bot fails to start if unset. |
+| `PIBOT_SUMMARIZE_GATEWAY_BASE_URL` | Required | — | OpenAI-compatible summarize gateway base URL | Bot fails to start if unset. |
+| `PIBOT_SUMMARIZE_GATEWAY_TOKEN` | Required | — | — | Summarize gateway token. Bot fails to start if unset. |
 | `PIBOT_TRANSLATIONS_DEEPL_API_KEY` | Required | — | — | DeepL API key for flag-reaction translations. Bot fails to start if unset. |
 | `PIBOT_COMMAND_SYNC_BEHAVIOR` | Optional | `global` | `global`, `local` | Startup slash-command sync. Invalid values fail at startup. Loaded via ``BotConfig`` in ``pibot/config.py``. |
 | `PIBOT_ENABLE_DEV_TOOLS` | Optional | `false` | `true`, `false` (also `1` / `0`) | Load the DevTools cog when true. Unset → false. Loaded via ``BotConfig`` in ``pibot/config.py``. |
